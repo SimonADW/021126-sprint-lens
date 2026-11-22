@@ -1,7 +1,9 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
     "target": "ES2017",
     "lib": [
@@ -32,8 +34,10 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     "**/*.ts",
-    "**/*.tsx"
-, "src/client/components/Button"  ],
+    "**/*.tsx",
+    "src/client/components/Button",
+    ".next/dev/dev/types/**/*.ts"
+  ],
   "exclude": [
     "node_modules"
   ]

@@ -86,7 +86,7 @@ h1, h2, h3, h4, h5 {
 
 /* Layout  */
 body {
-  min-height: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;  
   font-family: Arial, Helvetica, sans-serif;
@@ -96,9 +96,9 @@ body {
 
 main {
 	padding: var(--space-lg);
-  flex-grow: 1;
+  flex: 1;
   background-color: var(--color-tertiary);
-}
+} 
 
 /* ----------- Loader Skeletons --------- */
 .skeleton {

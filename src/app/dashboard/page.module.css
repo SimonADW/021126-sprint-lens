@@ -1,8 +1,7 @@
 .dashboard {	
-	margin: auto;	
-	margin-bottom: var(--space-xl);
+	margin-inline: auto;	
+	margin-bottom: var(--space-lg);
 	max-width: 1024px;	
-
 }
 
 .dashboardHeader {
@@ -37,7 +36,14 @@
 	grid-template-columns: 1fr 2fr;
 	grid-template-rows: 1fr 1fr;	
 	gap: var(--space-md);		
-	height: 40rem;
+}
+
+@media screen and (max-width: 700px) {
+	.dashboardContent {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto;	
+	}
+	
 }
 
 
