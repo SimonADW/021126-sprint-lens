@@ -1,6 +1,6 @@
 import Image from "next/image";
 import styles from "./page.module.css";
-import holdingLensImage from "../../public//agence-olloweb-lens.avif"
+import holdingLensImage from "../../public//agence-olloweb-lens.jpg"
 
 
 export default async function Home() {
