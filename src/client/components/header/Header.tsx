@@ -1,12 +1,11 @@
-import Link from "next/link";
-import styles from "./Header.module.css";
-import NavBar from "../NavBar/NavBar";
 import { auth0 } from "@/shared/lib/auth0";
-import NavBarSkeleton from "../NavBar/NavBarSkeleton";
+import { Roboto } from 'next/font/google';
+import Link from "next/link";
 import { Suspense } from "react";
 import Button from "../Button/Button";
-import { Roboto } from 'next/font/google'
-import ListItemSkeleton from "../Skeletons/ListItemSkeleton";
+import NavBar from "../Navbar/NavBar";
+import NavBarSkeleton from "../Navbar/NavBarSkeleton";
+import styles from "./Header.module.css";
 
 const roboto = Roboto({
   weight: '400',
