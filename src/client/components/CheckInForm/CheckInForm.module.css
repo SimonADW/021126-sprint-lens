@@ -87,13 +87,20 @@
 	width: 1.2rem;
 }
 
-.blockersTextSection {
-	display: none;
-	gap: var(--space-md);
+.blockerRowWrapper {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: 300ms;
 }
 
-.blockersTextSection.visible {
+.blockersTextSection {
 	display: grid;
+	gap: var(--space-md);
+	overflow: hidden;
+}
+
+.blockerRowWrapper.visible {
+	grid-template-rows: 1fr;
 }
 
 .blockersTextSection textarea {
@@ -101,13 +108,9 @@
 	resize: vertical;
 	padding: var(--space-sm) var(--space-md);
 	border-radius: var(--radius-sm);
+	overflow: hidden;
 }
 
 .validationError {
 	color: var(--color-error);
-}
-
-.submitContainer {
-	display: grid;
-	gap: var(--space-sm);
 }
