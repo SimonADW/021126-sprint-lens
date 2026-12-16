@@ -4,22 +4,18 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	font-size: var(--font-size-md4);
+	padding-inline: var(--space-xl);
+	padding-block: var(--space-lg);
+	border-radius: var(--radius-full);
+}
+
+.headerBrand {
 	font-size: calc(var(--font-size-md) * 2);
-	padding: var(--space-lg);
 }
 
 .headerSuffix {
 	display: inline-flex;
 	font-size: var(--font-size-sm);
 	transform: translateY(6px);
-}
-
-.linkWrapper {
-	display: flex;
-	gap: var(--space-lg);
-	font-size: var(--font-size-md);
-}
-
-.active {
-	text-decoration: underline;
 }

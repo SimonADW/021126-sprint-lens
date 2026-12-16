@@ -1,25 +1,43 @@
-"use client"
-
 import Link from "next/link";
 import styles from "./Header.module.css";
-import { usePathname } from "next/navigation";
+import NavBar from "../NavBar/NavBar";
+import { auth0 } from "@/shared/lib/auth0";
+import NavBarSkeleton from "../NavBar/NavBarSkeleton";
+import { Suspense } from "react";
+import Button from "../Button/Button";
+import { Roboto } from 'next/font/google'
+import ListItemSkeleton from "../Skeletons/ListItemSkeleton";
 
-function Header() {
-	const pathname = usePathname();
+const roboto = Roboto({
+  weight: '400',
+  subsets: ['latin'],
+})
+
+async function Header() {
+	// Check if user is authenticated
+	const session = await auth0.getSession();
+	
 
 	return (
 		<header className={styles.header}>
 			<Link href="/">
-				<div>
+				<div className={styles.headerBrand}>
 					Sprint Lens{" "}
-					<div className={styles.headerSuffix}>by SAW</div>
+					<div className={`${styles.headerSuffix} ${roboto.className}`}>by SAW</div>
 				</div>
 			</Link>
 
-			<div className={styles.linkWrapper}>
-				<Link className={pathname === "/dashboard" ? styles.active : ""} href="/dashboard">Dashboard</Link>
-				<Link className={pathname === "/check-in" ? styles.active : ""} href="/check-in">Check In</Link>
-			</div>
+			{session ? (
+				<Suspense fallback={<NavBarSkeleton />}>
+					<NavBar />
+				</Suspense>
+			) : (
+				<>
+					<Button href="auth/login">
+						Log In
+					</Button>
+				</>
+			)}
 		</header>
 	);
 }

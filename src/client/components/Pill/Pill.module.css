@@ -1,0 +1,18 @@
+.pill {
+	padding: var(--space-xs) var(--space-lg);
+	border-radius: var(--radius-full);
+	color: var(--color-text-inverse);
+	transition: 200ms ease;
+}
+
+.pill:hover {
+	transform: scale(1.1);
+}
+.pill:active {
+	transform: scale(1.03);
+}
+
+.active {
+	box-shadow: 0 0 4px 1px var(--color-error);
+	transform: scale(1.1);
+}
